@@ -1,0 +1,140 @@
+<?xml version="1.0" ?>
+<robot name="robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find robot_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find robot_description)/urdf/robot.trans" />
+<xacro:include filename="$(find robot_description)/urdf/robot.gazebo" />
+<link name="base_link">
+  <inertial>
+    <origin xyz="-7.729150024313791e-06 -0.017628128716299287 0.049154727393871" rpy="0 0 0"/>
+    <mass value="2.4170344432374176"/>
+    <inertia ixx="0.01716" iyy="0.004937" izz="0.021191" ixy="-1e-06" iyz="-4.3e-05" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://robot_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://robot_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="right_back_wheel_1">
+  <inertial>
+    <origin xyz="0.01601162117617695 -3.0223932244444196e-07 5.596052093936876e-11" rpy="0 0 0"/>
+    <mass value="0.37801844063134443"/>
+    <inertia ixx="0.00026" iyy="0.00016" izz="0.00016" ixy="0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.08 0.103386 -0.0377" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://robot_description/meshes/right_back_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.08 0.103386 -0.0377" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://robot_description/meshes/right_back_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="left_back_wheel_1">
+  <inertial>
+    <origin xyz="-0.015992680584202057 -3.0226069124006383e-07 -7.400072221663834e-11" rpy="0 0 0"/>
+    <mass value="0.3780183989142306"/>
+    <inertia ixx="0.00026" iyy="0.00016" izz="0.00016" ixy="0.0" iyz="-0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.08 0.103386 -0.0377" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://robot_description/meshes/left_back_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.08 0.103386 -0.0377" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://robot_description/meshes/left_back_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="right_front_wheel_1">
+  <inertial>
+    <origin xyz="0.016011621225334394 -3.0218187724306844e-07 3.267555670483091e-11" rpy="0 0 0"/>
+    <mass value="0.37801844063134316"/>
+    <inertia ixx="0.00026" iyy="0.00016" izz="0.00016" ixy="0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.08 -0.066614 -0.0377" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://robot_description/meshes/right_front_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.08 -0.066614 -0.0377" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://robot_description/meshes/right_front_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="left_front_wheel_1">
+  <inertial>
+    <origin xyz="-0.015992680608997223 -3.022337005803566e-07 -8.493993702840541e-11" rpy="0 0 0"/>
+    <mass value="0.378018477992089"/>
+    <inertia ixx="0.00026" iyy="0.00016" izz="0.00016" ixy="-0.0" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.08 -0.066614 -0.0377" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://robot_description/meshes/left_front_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.08 -0.066614 -0.0377" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://robot_description/meshes/left_front_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="joint_1" type="continuous">
+  <origin xyz="0.08 -0.103386 0.0377" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="right_back_wheel_1"/>
+  <axis xyz="1.0 0.0 0.0"/>
+</joint>
+
+<joint name="joint_2" type="continuous">
+  <origin xyz="-0.08 -0.103386 0.0377" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="left_back_wheel_1"/>
+  <axis xyz="-1.0 0.0 0.0"/>
+</joint>
+
+<joint name="joint_3" type="continuous">
+  <origin xyz="0.08 0.066614 0.0377" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="right_front_wheel_1"/>
+  <axis xyz="1.0 0.0 0.0"/>
+</joint>
+
+<joint name="joint_4" type="continuous">
+  <origin xyz="-0.08 0.066614 0.0377" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="left_front_wheel_1"/>
+  <axis xyz="-1.0 0.0 0.0"/>
+</joint>
+
+</robot>
